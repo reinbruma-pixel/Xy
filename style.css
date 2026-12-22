@@ -1,0 +1,118 @@
+/* STYLE.CSS  -  1 Colors | 2 Page | 3 Background | 4 Intro | 5 Hero | 6 Cake | 7 Cards+Note | 8 Buttons+Panel | 9 Animations */
+
+/* ===== 1. COLORS (config.js overrides these) ===== */
+:root{--bg1:#ffe3ef;--bg2:#ffb0d3;--ink:#8a1f55;--acc:#ff4f9a}
+
+/* ===== 2. PAGE ===== */
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg1);color:var(--ink);font:700 1.05rem/1.5 Quicksand,"Trebuchet MS",sans-serif;overflow-x:hidden;text-align:center}
+h1,h2,.hand{font-family:Pacifico,"Brush Script MT",cursive;font-weight:400}
+h2{font-size:1.9rem;margin:0 0 8px;color:var(--acc)}
+main{position:relative;z-index:2;padding-bottom:30px}
+section{max-width:620px;margin:18px auto;padding:26px 20px;border-radius:32px;background:rgba(255,244,249,.92);box-shadow:0 8px 24px rgba(255,79,154,.22)}
+small{display:block;opacity:.8;margin-top:8px}
+@media (max-width:700px){section{margin-left:64px;margin-right:64px;padding:22px 14px}}
+
+/* ===== 3. BACKGROUND LAYERS (light on purpose: only transform/opacity are animated) ===== */
+.flow{background:linear-gradient(160deg,var(--bg1),var(--bg2));overflow:hidden}
+.flow::before{content:"";position:absolute;inset:-50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.6),transparent 38%),radial-gradient(circle at 72% 68%,rgba(255,110,175,.45),transparent 42%);animation:drift 18s ease-in-out infinite alternate;will-change:transform}
+#bg{position:fixed;inset:0;z-index:-1}
+#fl,#gfl{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#fl{z-index:1}#gfl{position:absolute}
+.pcol{position:fixed;top:0;bottom:0;z-index:0;overflow:hidden;pointer-events:none;--w:clamp(56px,10vw,120px);width:calc(var(--w) + 24px)}
+#pl{left:6px}#pr{right:6px}
+.track{display:flow-root;will-change:transform;animation:up var(--dur,60s) linear infinite}
+.pol{position:relative;width:var(--w);margin:0 auto max(16px,calc(110vh / var(--n) - var(--w) * 1.2));background:#fff;padding:5px 5px 18px;box-shadow:0 4px 10px rgba(138,31,85,.25);transform:rotate(var(--r))}
+.pol .ph{aspect-ratio:1;background:linear-gradient(135deg,#ffd0e4,#fff0f7) center/cover;display:grid;place-items:center;font-size:1.2rem}
+.cap{position:absolute;left:3px;right:3px;bottom:2px;font-size:.6rem;color:#8a1f55;line-height:1.1}
+.tape{position:absolute;top:-8px;left:50%;width:46%;height:14px;margin-left:-23%;background:rgba(255,200,226,.85);transform:rotate(-3deg)}
+.fl{position:absolute;bottom:-60px;will-change:transform;animation:rise linear infinite}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:55}
+
+/* ===== 4. INTRO SCREEN ===== */
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;transition:opacity .8s}
+#gate.hide{opacity:0;pointer-events:none}
+.gbox{position:relative;z-index:2;padding:20px}
+.gwrap{position:relative;width:min(52vw,220px);margin:0 auto 18px}
+.gwrap i{position:absolute;inset:0;border-radius:50%;border:4px solid #fff;animation:ripple 2.4s infinite}
+.gwrap i+i{animation-delay:1.2s}
+#gimg{position:relative;display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid #fff;box-shadow:0 0 0 4px var(--acc),0 14px 40px rgba(255,79,154,.5);animation:bob 2.2s ease-in-out infinite}
+.gt{font-size:clamp(2.4rem,11vw,3.6rem);margin:0;color:#fff;text-shadow:0 4px 0 var(--acc),0 10px 24px rgba(255,79,154,.6);animation:wig 2s infinite}
+
+/* ===== 5. HERO ===== */
+.stage{position:relative;width:min(60vw,280px);margin:20px auto 6px;animation:bob 3.4s ease-in-out infinite}
+.stage::before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,79,154,.22) 55%,transparent 70%);animation:pulse 3s infinite}
+.orb{position:absolute;inset:-9%;animation:spin 9s linear infinite}
+.orb span{position:absolute;font-size:1.7rem}
+.frame{position:relative;aspect-ratio:1;border-radius:42px;border:8px solid #fff;background:#fff;box-shadow:0 0 0 4px var(--acc),0 12px 30px rgba(255,79,154,.45);overflow:hidden;cursor:pointer}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.frame img.on{opacity:1}
+.frame.jump{animation:jump .7s}
+.bub{position:absolute;right:-26%;top:-6%;background:#fff;color:#e0287c;padding:6px 12px;border-radius:18px;font-size:.9rem;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.15);animation:wig 2.6s infinite}
+#title{font-size:clamp(2.3rem,10vw,4.2rem);line-height:1.3;margin:26px 0 16px;color:var(--acc)}
+#title span{display:inline-block;text-shadow:0 3px 0 #fff}
+.go #title span{animation:pop .6s both,wave 2.4s ease-in-out infinite;animation-delay:var(--d),calc(var(--d) + 1s)}
+.tw{min-height:3.6em;max-width:32ch;margin:0 auto;padding:12px 20px;border-radius:22px;background:#fff;color:#b3125a;font-size:1.2rem;box-shadow:0 6px 16px rgba(255,79,154,.25)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+/* ===== 6. CAKE ===== */
+.cake{position:relative;width:230px;height:205px;margin:30px auto 10px}
+.cake>div{position:absolute;left:50%;transform:translateX(-50%);border-radius:18px 18px 8px 8px}
+.cake>div::before{content:"";position:absolute;left:0;right:0;top:0;height:15px;background:#fff;border-radius:18px 18px 40% 40%}
+.cake>div::after{content:"";position:absolute;inset:22px 0 0;background:radial-gradient(circle,#fff 3px,transparent 4px) 0 0/24px 20px}
+.cake .pl{bottom:0;width:230px;height:14px;background:#fff;border-radius:50%;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.cake .pl::before,.cake .pl::after{display:none}
+.l1{bottom:10px;width:200px;height:72px;background:linear-gradient(#ff8fc2,#ff5fa8)}
+.l2{bottom:78px;width:140px;height:58px;background:linear-gradient(#ffc2de,#ff8fc2)}
+.cd{position:absolute;bottom:134px;width:10px;height:38px;background:repeating-linear-gradient(#fff 0 6px,#ff4f9a 6px 12px);border-radius:3px}
+.cd u{position:absolute;left:-1px;top:-21px;width:12px;height:19px;border-radius:50%/65% 65% 35% 35%;background:radial-gradient(#fff6b0,#ffb300 60%,#ff6a00);transform-origin:bottom;animation:flick .25s infinite alternate;text-decoration:none;box-shadow:0 0 12px #ffb300}
+.out .cd u{display:none}
+
+/* ===== 7. CARDS + NOTE ===== */
+.card{background:#fff;border:3px dashed var(--acc);border-radius:26px;padding:18px 22px;margin:14px 0;box-shadow:0 10px 26px rgba(255,79,154,.25)}
+.card b{display:block;font-size:2.2rem;animation:wig 2.4s infinite}
+.card p{margin:4px 0 0}
+.note{position:relative;background:#fff0b8;color:#7a3b00;width:min(300px,92%);margin:20px auto;padding:24px 18px 18px;transform:rotate(-3deg);box-shadow:0 10px 22px rgba(0,0,0,.2);font-size:.98rem}
+.note .tape{top:-10px}
+.foot{font-size:1.5rem;color:var(--acc);margin:0 0 12px}
+
+/* ===== 8. BUTTONS + MUSIC BUTTON ===== */
+.btn,#open{font-family:Pacifico,cursive;border:0;border-radius:60px;background:var(--acc);color:#fff;padding:12px 28px;font-size:1.2rem;box-shadow:0 6px 0 #c72b75,0 12px 24px rgba(255,79,154,.4);cursor:pointer;transition:transform .15s}
+.btn:active,#open:active{transform:translateY(4px)}
+#open{font-size:1.5rem;padding:16px 36px;margin-top:6px;animation:bob 1.6s ease-in-out infinite}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+#mu{position:fixed;top:12px;right:12px;z-index:40;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:1.4rem;box-shadow:0 4px 14px rgba(255,79,154,.5);cursor:pointer}
+
+/* ===== 8b. BALLOONS + LETTER ===== */
+#balloons{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;padding:10px 0 34px}
+.bl{position:relative;width:58px;height:72px;border:0;padding:0;border-radius:50% 50% 48% 48%;background:var(--c);cursor:pointer;box-shadow:inset -8px -8px 0 rgba(0,0,0,.08),inset 8px 8px 0 rgba(255,255,255,.35);animation:bob 3s ease-in-out infinite;animation-delay:var(--d);transition:transform .2s,opacity .2s}
+.bl::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:26px;background:rgba(138,31,85,.4)}
+.bl.pop{transform:scale(1.5);opacity:0;pointer-events:none;animation:none}
+.bmsg{min-height:3.2em;margin:0;white-space:pre-line;color:#b3125a;font-size:1.15rem}
+#letterWrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s}
+#letterWrap.open{grid-template-rows:1fr}
+#letterWrap>div{overflow:hidden}
+.letter{margin:18px 6px 6px;padding:22px 20px;background-color:#fffdf5;background-image:repeating-linear-gradient(transparent 0 27px,rgba(255,79,154,.18) 27px 28px);color:#6b2145;border-radius:6px;box-shadow:0 8px 20px rgba(138,31,85,.25);transform:rotate(-1deg);text-align:left;line-height:28px}
+.letter p{margin:0;white-space:pre-line}
+.letter .hand{text-align:right;color:var(--acc);font-size:1.4rem;margin-top:8px}
+#from{margin:8px 0 0}#from:empty{display:none}
+
+/* ===== 9. ANIMATIONS ===== */
+@keyframes flow{50%{background-position:100% 50%}}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@keyframes wig{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.7}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flick{to{transform:scale(1.1,.9) rotate(4deg)}}
+@keyframes rise{50%{transform:translate(28px,-58vh) rotate(180deg)}to{transform:translateY(-115vh) rotate(360deg)}}
+@keyframes sway{50%{transform:rotate(calc(var(--r) + 3deg)) translateY(-10px)}}
+@keyframes pop{from{transform:scale(0) rotate(-40deg);opacity:0}}
+@keyframes wave{50%{transform:translateY(-8px)}}
+@keyframes spk{to{transform:translateY(22px) scale(0);opacity:0}}
+@keyframes jump{30%{transform:translateY(-30px) rotate(-6deg)}60%{transform:rotate(6deg)}}
+@keyframes ripple{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
+@keyframes drift{to{transform:translate3d(8%,6%,0) rotate(10deg)}}
+@keyframes up{to{transform:translate3d(0,-50%,0)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
